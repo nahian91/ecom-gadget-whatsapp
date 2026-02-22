@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GadgetPro Elite | Premium Tech Curator</title>
+    
+    <meta name="description" content="Premium gadgets and tech accessories in Bangladesh.">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="toast" role="alert" aria-live="assertive">Notification Message</div>
+
+    <nav class="glass-nav">
+        <div class="container nav-content">
+            <a href="/" class="logo" aria-label="GadgetPro Home">
+                GADGET<span>PRO</span>
+            </a>
+            
+            <div class="nav-actions">
+                <button id="themeBtn" class="icon-btn" aria-label="Toggle Dark/Light Mode">
+                    </button>
+                <button id="cartNavBtn" class="icon-btn cart-btn" aria-label="View Shopping Cart">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <span class="badge-promo">NEW ARRIVALS 2026</span>
+                <h1 class="hero-title">Experience the <br><span class="text-gradient">Future of Tech.</span></h1>
+                <p class="hero-subtitle">Curated premium gadgets delivered to your doorstep within 24 hours.</p>
+                
+                <div class="hero-stats">
+    <div class="stat-item">
+        <div class="stat-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+        </div>
+        <div class="stat-text">
+            <b>100%</b>
+            <span>Genuine Tech</span>
+        </div>
+    </div>
+
+    <div class="stat-item">
+        <div class="stat-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>
+        </div>
+        <div class="stat-text">
+            <b>7 Days</b>
+            <span>Replacement</span>
+        </div>
+    </div>
+</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="storefront">
+            <header class="section-header">
+                <h2 class="section-title">Featured Products</h2>
+                <p class="section-desc">Our most popular devices this week.</p>
+            </header>
+
+            <div class="grid" id="productGrid">
+                </div>
+        </section>
+
+        <section class="checkout-wrapper" id="orderArea">
+            <div class="checkout-card">
+                <header class="checkout-header">
+                    <h2 class="form-title">Secure Checkout</h2>
+                    <p>Provide your details to complete the WhatsApp order.</p>
+                </header>
+
+                <form id="orderForm" onsubmit="return false;">
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="custName">Name</label>
+                            <input type="text" id="custName" class="form-input" placeholder="Full Name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="custPhone">Phone Number</label>
+                            <input type="tel" id="custPhone" class="form-input" placeholder="01XXXXXXXXX" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="custAddr">Detailed Address</label>
+                            <textarea id="custAddr" class="form-input" rows="3" placeholder="House, Road, Area, District" required></textarea>
+                        </div>  
+
+                        <div class="form-group">
+                            <label>Delivery Region</label>
+                            <div class="shipping-options">
+                                <button type="button" id="opt-in" class="ship-btn">
+                                    <span class="ship-name">Inside Dhaka</span>
+                                    <span class="ship-price">৳ 60</span>
+                                </button>
+                                <button type="button" id="opt-out" class="ship-btn">
+                                    <span class="ship-name">Outside Dhaka</span>
+                                    <span class="ship-price">৳ 120</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="order-summary-box">
+                        <div id="cartItemsList" class="selected-products-list">
+                            </div>
+
+                        <div class="summary-line">
+                            <span>Subtotal</span>
+                            <span id="subTotal">৳ 0</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Shipping Fee</span>
+                            <span id="shipCost">৳ 0</span>
+                        </div>
+                        <div class="summary-line total-highlight">
+                            <span>Total Payable</span>
+                            <span id="totalBill">৳ 0</span>
+                        </div>
+                        
+                        <button type="submit" class="btn-confirm" id="confirmOrderBtn">
+                            <svg width="35" height="35" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.025 3.207l-.694 2.547 2.628-.69c.906.579 1.556.855 2.809.855 3.178 0 5.767-2.586 5.768-5.766 0-3.18-2.589-5.766-5.768-5.766zm3.29 8.12c-.144.405-.833.778-1.156.827-.321.05-.647.086-2.032-.465-1.747-.695-2.871-2.473-2.958-2.588-.087-.115-.705-.937-.705-1.782 0-.845.441-1.26.598-1.434.157-.174.341-.217.454-.217s.227.001.326.005c.106.005.25-.039.392.303.144.35.492 1.203.535 1.29.044.087.073.188.014.303-.058.116-.088.188-.174.289l-.26.303c-.087.101-.177.211-.076.385.101.174.45.743.964 1.2.66.589 1.217.771 1.391.858.174.088.275.073.376-.044.101-.117.433-.506.548-.68.116-.174.232-.145.391-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                            Order via WhatsApp
+                        </button>
+                    </aside>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-info">
+                <h3 class="logo">GADGET<span>PRO</span></h3>
+                <p>Leading tech curator providing high-performance lifestyle gadgets since 2021.</p>
+            </div>
+            <div class="footer-contact">
+                <h4>Customer Support</h4>
+                <p>WhatsApp: +880 1686 195 607</p>
+                <p>Support: 10 AM - 10 PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 GadgetPro Elite. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <button id="floatCart" class="floating-pill" aria-label="Quick Checkout">
+        <span class="icon-wrap">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+        </span>
+        <span id="floatCount">0</span> Items Added
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
